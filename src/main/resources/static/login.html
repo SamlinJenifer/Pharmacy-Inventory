@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Login & Signup</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #f8f9fa;
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+
+    form {
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    button {
+        padding: 10px 15px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 15px;
+        width: 100%;
+    }
+
+    button:hover {
+        background-color: #45a049;
+    }
+
+    .message {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 4px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .error {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    #signupFields {
+        margin-top: 15px;
+    }
+
+    /* ✅ Checkbox left + text close to it, left aligned */
+    .checkbox-container {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start; /* ensure left alignment */
+        gap: 5px; /* small space between checkbox and label */
+        margin-top: 15px;
+    }
+
+    .checkbox-container input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+    }
+
+    .checkbox-container label {
+        font-weight: normal;
+        margin: 0;
+    }
+</style>
+
+<script>
+function toggleForm() {
+    var signupFields = document.getElementById("signupFields");
+    var submitButton = document.getElementById("submitBtn");
+    var isSignup = document.getElementById("isSignup").checked;
+
+    signupFields.style.display = isSignup ? "block" : "none";
+    submitButton.innerText = isSignup ? "Sign Up" : "Login";
+
+    var additionalFields = signupFields.querySelectorAll("input, select");
+    additionalFields.forEach(field => {
+        if (isSignup) field.setAttribute("required", "true");
+        else field.removeAttribute("required");
+    });
+}
+</script>
+</head>
+
+<body>
+    <h2>User Authentication</h2>
+
+    <form id="authForm" method="POST" action="/api/auth">
+        <div>
+            <label>Email:</label>
+            <input type="email" name="email" required>
+        </div>
+
+        <div>
+            <label>Password:</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <!-- ✅ Checkbox left, label right, both left-aligned -->
+        <div class="checkbox-container">
+            <input type="checkbox" id="isSignup" name="isSignup" value="true" onchange="toggleForm()">
+            <label for="isSignup">Sign up instead?</label>
+        </div>
+
+        <div id="signupFields" style="display:none">
+            <div>
+                <label>First Name:</label>
+                <input type="text" name="firstName">
+            </div>
+            <div>
+                <label>Last Name:</label>
+                <input type="text" name="lastName">
+            </div>
+            <div>
+                <label>Mobile Number:</label>
+                <input type="text" name="mobile">
+            </div>
+            <div>
+                <label>Gender:</label>
+                <select name="gender">
+                    <option value="">--Select--</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div>
+                <label>Location:</label>
+                <input type="text" name="location">
+            </div>
+        </div>
+
+        <button type="submit" id="submitBtn">Login</button>
+    </form>
+
+    <div id="message" class="message">
+      
+    </div>
+</body>
+</html>
